@@ -6,11 +6,13 @@
 
 I moved my cybersecurity lab from a two-host VirtualBox setup to a dedicated Proxmox VE server. My goal was to make the lab easier to operate, preserve the Splunk monitoring I had already built, and leave room for new workloads. The migration gave me a chance to practice importing and rebuilding systems, troubleshooting connectivity, and checking whether the security telemetry still reached the SIEM.
 
-<img src="assets/workstation.jpg" alt="My workstation with Proxmox open on the main monitor and VirtualBox on the laptop" width="630">
+<img width="2268" height="4032" alt="IMG_4254" src="https://github.com/user-attachments/assets/157c03dc-7bfa-44e9-a2bf-3f083929dbaf" />
+
 
 *My workstation during the transition, with Proxmox on the main monitor and VirtualBox on the laptop.*
 
-![Migration from two VirtualBox hosts to one Proxmox host with a segmented cyber range and Splunk](assets/migration-overview.png)
+<img width="1373" height="785" alt="Screenshot 2026-12-08 102210" src="https://github.com/user-attachments/assets/b989104a-d47d-462d-b7a3-ac281f0e6687" />
+
 
 *The migration at a glance. The blue arrow shows the Windows and Linux telemetry path into Splunk.*
 
@@ -27,7 +29,8 @@ I moved my cybersecurity lab from a two-host VirtualBox setup to a dedicated Pro
 | pfSense virtual firewall | Routing and segmentation within the cyber range | Set up a virtual firewall and re-established the range’s separation from the home network. |
 | Dedicated Ubuntu AI server | Reserved for a follow-up local AI project | Added after the migration as a new workload. |
 
-<img src="assets/cyber-range-topology.png" alt="My original cyber-range diagram showing pfSense and the management, endpoint, web, and server roles" width="660">
+<img width="3344" height="2106" alt="Lab Network Topology drawio" src="https://github.com/user-attachments/assets/ad8922ae-f06f-4a15-9ce6-381403683d6f" />
+
 
 *The cyber-range portion of my original topology. It shows how I grouped the lab roles around the virtual pfSense firewall.*
 
@@ -60,21 +63,27 @@ I moved my cybersecurity lab from a two-host VirtualBox setup to a dedicated Pro
 | Windows failed sign-in | A controlled failed login appeared in the SOC dashboard. Windows Security Event ID 4625 is the failed-logon event used in the detection. |
 | Ubuntu authentication logs | I found a failed `sudo` authentication event in Splunk’s `main` index. Checking the index directly helped verify Linux collection alongside the Windows dashboard checks. |
 
-![Splunk SOC dashboard with security events, failed logons, successful authentication, and reconnaissance panels](assets/splunk-dashboard-overview.png)
+
+<img width="1641" height="988" alt="Screenshot 2026-12-08 094216" src="https://github.com/user-attachments/assets/8df92eda-0c4f-4ce1-b82f-d85e75d7d006" />
+
+
 
 *The Splunk overview brings authentication and reconnaissance into one dashboard. I used the failed-logon view to check that a controlled Windows test reached the dashboard after the move. The displayed totals reflect the dashboard’s search windows.*
 
-![Splunk timelines for reconnaissance activity and failed logins](assets/splunk-event-timelines.png)
+<img width="1660" height="997" alt="Screenshot 2026-12-08 094257" src="https://github.com/user-attachments/assets/58e4a839-b424-46a2-ad17-2fd53d3641e6" />
+
 
 *The timelines show how I compare activity by time and source. Source labels are anonymized.*
 
 The lab’s existing network and authentication detections also gave me a reference for what to look for during validation. I had used controlled reconnaissance to review Sysmon Event ID 3 network connections and Windows authentication exercises to investigate failed sign-ins. For this migration, the clearest evidence was seeing fresh events arrive from multiple sources and a known test event surface in the dashboard.
 
-![Splunk panels for potential account compromise and brute-force detection](assets/splunk-correlation-panels.png)
+<img width="1664" height="981" alt="Screenshot 2026-12-08 094351" src="https://github.com/user-attachments/assets/cfb1384e-f57f-4acb-b7fe-47395f4bb413" />
+
 
 *These historical lab examples show how the dashboard groups repeated authentication events into investigation leads. I review the underlying events before treating a correlation as a confirmed incident.*
 
-![Splunk MITRE ATT&CK mappings and events from three monitored hosts](assets/splunk-detection-mapping.png)
+<img width="1625" height="913" alt="Screenshot 2026-12-08 094521" src="https://github.com/user-attachments/assets/7cdb675d-8225-4866-ae9b-525f57f72c1a" />
+
 
 *The mapping panel shows the telemetry behind each detection, including Sysmon Event ID 3 for network connections and Windows Security Event IDs 4625 and 4624 for failed and successful logons. The events-by-host panel uses generic role labels.*
 
