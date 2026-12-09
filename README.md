@@ -1,4 +1,4 @@
-# Migrated my cybersecurity homelab from two VirtualBox hosts to one Proxmox VE server. Documented VM imports, networking fixes, lessons learned, and how I verified Windows and Linux telemetry in Splunk after the move -
+# Migrated my cybersecurity homelab from two VirtualBox hosts to one Proxmox VE server. Documented VM imports, networking fixes, lessons learned, and how I verified Windows and Linux telemetry in Splunk after the move
 
 
 I moved my cybersecurity lab from a two-host VirtualBox setup to a dedicated Proxmox VE server. My goal was to make the lab easier to operate, preserve the Splunk monitoring I had already built, and leave room for new workloads. The migration gave me a chance to practice importing and rebuilding systems, troubleshooting connectivity, and checking whether the security telemetry still reached the SIEM.
