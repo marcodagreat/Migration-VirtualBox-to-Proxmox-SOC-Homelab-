@@ -1,8 +1,5 @@
-# Migration-VirtualBox-to-Proxmox-SOC-Homelab-
-# Migrated my cybersecurity homelab from two VirtualBox hosts to one Proxmox VE server. Documented VM imports, networking fixes, lessons learned, and how I verified Windows and Linux telemetry in Splunk after the move.
+# Migrated my cybersecurity homelab from two VirtualBox hosts to one Proxmox VE server. Documented VM imports, networking fixes, lessons learned, and how I verified Windows and Linux telemetry in Splunk after the move -
 
-
-# Cybersecurity Homelab Migration from VirtualBox to Proxmox
 
 I moved my cybersecurity lab from a two-host VirtualBox setup to a dedicated Proxmox VE server. My goal was to make the lab easier to operate, preserve the Splunk monitoring I had already built, and leave room for new workloads. The migration gave me a chance to practice importing and rebuilding systems, troubleshooting connectivity, and checking whether the security telemetry still reached the SIEM.
 
@@ -98,5 +95,3 @@ I assessed the upgrade by the workloads I could host and the services I could ve
 - **Use the error to decide what to check next.** The SCP error identified the source path, the Windows boot narrowed the problem to connectivity, and the package update error pointed to DNS. Each clue gave me a specific place to start.
 - **Keep a recovery path until the workload is proven.** I checked the boot disk, connectivity, and expected services before clearing temporary disk copies. For a future migration, I’d write those checks down for each VM before transferring it.
 - **Test the service the way you use it.** I generated fresh authentication events, searched for them in Splunk, and checked the dashboard. Finding the Ubuntu event in a different index also taught me to verify where a source lands before treating an empty search as an ingestion failure. This was the same habit I rely on in production supervision when verifying a process after a change.
-
-I’ve worked on this project while balancing a full-time supervisory role, cybersecurity coursework, and family responsibilities. The hardware was a financial investment. The larger commitment was making time to work through transfer errors and connectivity issues, test fixes, and document the evidence. As I work toward my first cybersecurity opportunity, this project gives me a way to build experience and show how I work through problems.
